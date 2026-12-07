@@ -1,0 +1,14 @@
+#!/bin/bash
+# Turns current clipboard output into a qrcode and opens the image
+TEXT=$(xclip -selection clipboard -o)
+
+if [[ -z "$TEXT" ]]; then
+   notify-send "QR Code" "Clipboard is empty"
+   exit 1
+fi
+
+QR_FILE=/tmp/qr.png
+
+qrencode -m 2 -s 8 -o /tmp/qr.jpg $TEXT
+
+feh --image-bg FFFFFF -g 640x400 --title "QR Code for $TEXT" "$QR_FILE" &
