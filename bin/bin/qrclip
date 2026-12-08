@@ -9,6 +9,6 @@ fi
 
 QR_FILE=/tmp/qr.png
 
-qrencode -m 2 -s 8 -o /tmp/qr.jpg $TEXT
+qrencode -m 2 -s 8 -o /tmp/qr.png $TEXT
 
 feh --image-bg FFFFFF -g 640x400 --title "QR Code for $TEXT" "$QR_FILE" &
